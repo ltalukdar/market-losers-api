@@ -1,0 +1,47 @@
+openapi: 3.1.0
+info:
+  title: Market Losers API
+  version: "1.0.0"
+servers:
+  - url: https://YOUR-RENDER-URL.onrender.com
+paths:
+  /losers/sp500:
+    get:
+      summary: Bottom performers in S&P 500
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, default: 10, minimum: 1, maximum: 25 }
+      responses:
+        "200":
+          description: OK
+  /losers/nasdaq:
+    get:
+      summary: Bottom performers among NASDAQ-listed stocks
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, default: 10, minimum: 1, maximum: 25 }
+        - in: query
+          name: composite
+          schema: { type: boolean, default: true }
+      responses:
+        "200":
+          description: OK
+  /losers/nasdaq_biotech:
+    get:
+      summary: Bottom performers among NASDAQ biotech tickers
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, default: 10, minimum: 1, maximum: 25 }
+      responses:
+        "200":
+          description: OK
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

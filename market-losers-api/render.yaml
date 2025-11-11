@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: market-losers-api
+    env: docker
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: POLYGON_KEY
+        sync: false
+      - key: FINNHUB_KEY
+        sync: false
+    healthCheckPath: /health
